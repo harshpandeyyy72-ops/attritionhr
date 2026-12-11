@@ -1,0 +1,6 @@
+{
+  "name": "Stayline: Attrition Story Atlas",
+  "description": "An editorial interactive slide deck that turns HR employee data into a clear attrition story: who is leaving, why, and what HR should do first.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
