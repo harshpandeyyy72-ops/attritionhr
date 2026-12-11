@@ -23,7 +23,7 @@ export function PrintStoryReport({
   return (
     <section className="hidden print:block bg-white text-[#1E2330] p-4 space-y-6">
       <header className="border-b border-[#E2DBD0] pb-4">
-        <h1 className="font-display text-3xl font-semibold">Stayline: Attrition Story Atlas</h1>
+        <h1 className="font-bold text-3xl font-semibold">Stayline: Attrition Story Atlas</h1>
         <p className="text-sm text-[#5A6272] mt-1">
           Scope: {formatFilterSummary(filters)} · Showing {filtered.length.toLocaleString()} of{' '}
           {totalCount.toLocaleString()} employees
@@ -50,7 +50,7 @@ export function PrintStoryReport({
       </div>
 
       <div className="space-y-2 border border-[#E2DBD0] p-4 rounded">
-        <h2 className="font-display text-lg font-semibold">Headline Finding</h2>
+        <h2 className="font-bold text-lg font-semibold">Headline Finding</h2>
         <p className="text-sm font-medium">{story.headline}</p>
         <p className="text-xs text-[#5A6272]">
           <strong>Context:</strong> {story.context}
@@ -61,7 +61,7 @@ export function PrintStoryReport({
       </div>
 
       <div>
-        <h2 className="font-display text-lg font-semibold mb-2">Recommended Actions</h2>
+        <h2 className="font-bold text-lg font-semibold mb-2">Recommended Actions</h2>
         <div className="space-y-2">
           {story.actions.map((a) => (
             <div key={a.reason} className="border border-[#E2DBD0] p-3 rounded text-xs">
@@ -72,7 +72,7 @@ export function PrintStoryReport({
       </div>
 
       <div>
-        <h2 className="font-display text-lg font-semibold mb-2">Department Summary</h2>
+        <h2 className="font-bold text-lg font-semibold mb-2">Department Summary</h2>
         <table className="w-full text-xs text-left border-collapse tabular-nums">
           <thead>
             <tr className="border-b border-[#E2DBD0]">
@@ -96,7 +96,7 @@ export function PrintStoryReport({
       </div>
 
       <div>
-        <h2 className="font-display text-lg font-semibold mb-2">Top 10 Watchlist Segments</h2>
+        <h2 className="font-bold text-lg font-semibold mb-2">Top 10 Watchlist Segments</h2>
         <table className="w-full text-xs text-left border-collapse tabular-nums">
           <thead>
             <tr className="border-b border-[#E2DBD0]">

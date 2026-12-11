@@ -696,3 +696,45 @@ export function serializeFilteredCsv(records: EmployeeRecord[]): string {
   }
   return lines.join('\n');
 }
+
+export interface SatisfactionMoodItem {
+  level: number;
+  label: string;
+  headcount: number;
+  exits: number;
+  attritionRate: number;
+}
+
+export function computeJobSatisfactionStrip(records: EmployeeRecord[]): SatisfactionMoodItem[] {
+  const labels: Record<number, string> = {
+    1: 'Very Low',
+    2: 'Low',
+    3: 'Moderate',
+    4: 'Good',
+    5: 'High',
+  };
+
+  const buckets = new Map<number, { headcount: number; exits: number }>();
+  for (let i = 1; i <= 5; i++) {
+    buckets.set(i, { headcount: 0, exits: 0 });
+  }
+
+  for (const r of records) {
+    const score = Math.max(1, Math.min(5, Math.round(r.Job_Satisfaction || 3)));
+    const curr = buckets.get(score)!;
+    curr.headcount += 1;
+    if (r.Attrition === 'Yes') curr.exits += 1;
+  }
+
+  return [1, 2, 3, 4, 5].map((level) => {
+    const val = buckets.get(level)!;
+    return {
+      level,
+      label: labels[level],
+      headcount: val.headcount,
+      exits: val.exits,
+      attritionRate: val.headcount > 0 ? (val.exits / val.headcount) * 100 : 0,
+    };
+  });
+}
+

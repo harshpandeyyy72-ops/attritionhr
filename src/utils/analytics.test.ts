@@ -7,6 +7,7 @@ import {
   computeDeptLevelHeatmap,
   computeExitReasons,
   computeGroupAttrition,
+  computeJobSatisfactionStrip,
   computeMonthlyExits,
   computeOverviewMetrics,
   computePayQuartilesByLevel,
@@ -110,7 +111,7 @@ test('filtering updates counts, story headline, insight, and CSV export safely',
   assert.equal(csv.split('\n').length, 171);
 });
 
-test('heatmap, exit reasons, drivers, quartiles, strong performers, simulator, and watchlist work cleanly', () => {
+test('heatmap, exit reasons, drivers, quartiles, strong performers, simulator, mood strip, and watchlist work cleanly', () => {
   const heatmap = computeDeptLevelHeatmap(DEFAULT_EMPLOYEE_DATA);
   assert.equal(heatmap.departments.length, 7);
   assert.equal(heatmap.levels.length, 4);
@@ -138,6 +139,17 @@ test('heatmap, exit reasons, drivers, quartiles, strong performers, simulator, a
   const sim = computeSimulationScenario(DEFAULT_EMPLOYEE_DATA, 'All', 25, 250000);
   assert.equal(sim.currentExits, 317);
   assert.equal(sim.exitsAvoided, 79);
+
+  const moodStrip = computeJobSatisfactionStrip(DEFAULT_EMPLOYEE_DATA);
+  assert.equal(moodStrip.length, 5);
+  assert.equal(
+    moodStrip.reduce((sum, m) => sum + m.headcount, 0),
+    1200,
+  );
+  assert.equal(
+    moodStrip.reduce((sum, m) => sum + m.exits, 0),
+    317,
+  );
 
   const watchlist = computeTopWatchlistSegments(DEFAULT_EMPLOYEE_DATA, 10);
   assert.equal(watchlist.length, 10);
